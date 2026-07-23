@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LipKnots BtoB展開構想｜個人向けの、その次へ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#F7F8FA;
+  --surface:#FFFFFF;
+  --ink:#0E1116;
+  --ink-muted:#5B6470;
+  --hairline:#E6E9EE;
+  --lime:#B4FF2E;
+  --lime-deep:#3F6212;
+  --glitch-cyan:#22D3EE;
+  --glitch-magenta:#FF3DAE;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--canvas);
+  color:var(--ink);
+  font-family:'Noto Sans JP',sans-serif;
+  font-weight:400;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+.mono{font-family:'Space Mono',monospace;}
+.disp{font-family:'Space Grotesk','Zen Kaku Gothic New',sans-serif;}
+.jp-disp{font-family:'Zen Kaku Gothic New',sans-serif;}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:88vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  border-bottom:1px solid var(--hairline);
+  overflow:hidden;
+}
+.hero-eyebrow{
+  font-family:'Space Mono',monospace;
+  font-size:12px;
+  letter-spacing:.22em;
+  color:var(--ink-muted);
+  margin-bottom:28px;
+}
+.hero-eyebrow b{color:var(--lime-deep);font-weight:700;}
+.hero h1{
+  font-family:'Zen Kaku Gothic New',sans-serif;
+  font-weight:900;
+  font-size:clamp(34px,6.4vw,64px);
+  line-height:1.28;
+  letter-spacing:.01em;
+}
+.hero h1 .en{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  letter-spacing:-.01em;
+}
+.glitch{
+  position:relative;
+  display:inline-block;
+}
+.glitch::before,.glitch::after{
+  content:attr(data-text);
+  position:absolute;
+  left:0;top:0;
+  width:100%;height:100%;
+  opacity:0;
+}
+.glitch::before{color:var(--glitch-cyan);z-index:-1;}
+.glitch::after{color:var(--glitch-magenta);z-index:-2;}
+@media (prefers-reduced-motion: no-preference){
+  .glitch::before{animation:gl1 4.5s infinite steps(1);}
+  .glitch::after{animation:gl2 4.5s infinite steps(1);}
+  @keyframes gl1{
+    0%,88%{opacity:0;transform:none;}
+    89%{opacity:.85;transform:translate(-4px,2px);}
+    91%{opacity:.85;transform:translate(3px,-1px);}
+    93%{opacity:0;transform:none;}
+  }
+  @keyframes gl2{
+    0%,88%{opacity:0;transform:none;}
+    90%{opacity:.85;transform:translate(4px,-2px);}
+    92%{opacity:.85;transform:translate(-3px,1px);}
+    94%{opacity:0;transform:none;}
+  }
+}
+.hero-sub{
+  margin-top:32px;
+  font-size:15.5px;
+  color:var(--ink-muted);
+  max-width:560px;
+}
+.hero-mark{
+  position:absolute;
+  right:-40px;
+  bottom:-60px;
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:clamp(160px,30vw,320px);
+  color:transparent;
+  -webkit-text-stroke:1px var(--hairline);
+  user-select:none;
+  pointer-events:none;
+  line-height:1;
+}
+.hero-accent{
+  display:inline-block;
+  background:var(--lime);
+  padding:0 .14em;
+}
+
+/* ---------- SECTION SYSTEM ---------- */
+section.block{
+  padding:96px 0 88px;
+  border-bottom:1px solid var(--hairline);
+}
+.sec-head{
+  display:flex;
+  align-items:baseline;
+  gap:20px;
+  margin-bottom:14px;
+}
+.sec-num{
+  font-family:'Space Mono',monospace;
+  font-weight:700;
+  font-size:clamp(38px,5vw,52px);
+  line-height:1;
+  color:var(--ink);
+  position:relative;
+}
+.sec-num::after{
+  content:"";
+  position:absolute;
+  left:0;bottom:6px;
+  width:100%;height:10px;
+  background:var(--lime);
+  z-index:-1;
+}
+.sec-label{
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  letter-spacing:.24em;
+  color:var(--ink-muted);
+}
+.sec-title{
+  font-family:'Zen Kaku Gothic New',sans-serif;
+  font-weight:900;
+  font-size:clamp(24px,3.6vw,34px);
+  line-height:1.4;
+  margin-bottom:22px;
+}
+.lead{
+  font-size:15.5px;
+  color:var(--ink);
+  max-width:680px;
+  margin-bottom:36px;
+}
+.lead b{background:linear-gradient(transparent 62%,var(--lime) 62%);font-weight:700;}
+.note{
+  font-size:13px;
+  color:var(--ink-muted);
+  margin-top:20px;
+  max-width:680px;
+}
+
+/* ---------- STAT TILES ---------- */
+.tiles{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin:36px 0 8px;
+}
+.tile{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  padding:26px 22px 22px;
+}
+.tile .v{
+  font-family:'Space Grotesk','Space Mono',sans-serif;
+  font-weight:700;
+  font-size:clamp(30px,4vw,42px);
+  line-height:1.05;
+  letter-spacing:-.01em;
+}
+.tile .v small{font-size:.5em;font-weight:500;}
+.tile .k{
+  margin-top:10px;
+  font-size:13px;
+  font-weight:700;
+  line-height:1.6;
+}
+.tile .s{
+  margin-top:4px;
+  font-size:12px;
+  color:var(--ink-muted);
+  line-height:1.6;
+}
+.tile.hot{border-top:3px solid var(--lime-deep);}
+.tile.hot .v{color:var(--lime-deep);}
+
+/* ---------- BARS ---------- */
+.barchart{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  padding:28px 26px 24px;
+  margin-top:16px;
+}
+.barchart h4{
+  font-family:'Zen Kaku Gothic New',sans-serif;
+  font-weight:700;
+  font-size:14px;
+  margin-bottom:4px;
+}
+.barchart .src{font-size:11px;color:var(--ink-muted);margin-bottom:18px;}
+.brow{display:grid;grid-template-columns:110px 1fr 64px;align-items:center;gap:12px;margin-bottom:14px;}
+.brow .bl{font-size:12.5px;font-weight:500;text-align:right;line-height:1.4;}
+.btrack{background:var(--canvas);border-radius:0;height:26px;position:relative;}
+.bfill{
+  height:100%;
+  border-radius:0 4px 4px 0;
+  min-width:4px;
+}
+.bfill.ink{background:var(--ink);}
+.bfill.lime{background:var(--lime);border:1px solid var(--lime-deep);border-left:none;}
+.brow .bv{font-family:'Space Mono',monospace;font-weight:700;font-size:14px;}
+.bgap{
+  margin-top:16px;padding-top:14px;border-top:1px dashed var(--hairline);
+  font-size:12.5px;color:var(--ink-muted);
+}
+.bgap b{color:var(--lime-deep);}
+
+/* ---------- POSITIONING MAP ---------- */
+.posmap{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  padding:30px 28px 24px;
+  margin-top:24px;
+}
+.posmap h4{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:14px;margin-bottom:20px;}
+.grid2x2{
+  position:relative;
+  height:340px;
+  border-left:2px solid var(--ink);
+  border-bottom:2px solid var(--ink);
+  margin:10px 8px 34px 34px;
+}
+.axis-y,.axis-x{
+  position:absolute;
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:.14em;
+  color:var(--ink-muted);
+}
+.axis-y{top:-24px;left:-8px;}
+.axis-x{bottom:-26px;right:0;}
+.axis-y2,.axis-x2{
+  position:absolute;
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  color:var(--ink-muted);
+}
+.axis-y2{bottom:4px;left:-30px;writing-mode:vertical-rl;transform:rotate(180deg);}
+.axis-x2{bottom:-26px;left:0;}
+.dot{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  text-align:center;
+}
+.dot .d{
+  width:13px;height:13px;
+  background:var(--ink-muted);
+  border-radius:50%;
+  margin:0 auto 6px;
+}
+.dot .t{font-size:11px;color:var(--ink-muted);white-space:nowrap;line-height:1.4;}
+.zone{
+  position:absolute;
+  left:4%;bottom:6%;
+  width:44%;height:46%;
+  background:repeating-linear-gradient(45deg,rgba(180,255,46,.35),rgba(180,255,46,.35) 8px,rgba(180,255,46,.14) 8px,rgba(180,255,46,.14) 16px);
+  border:2px solid var(--lime-deep);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.zone .zt{
+  font-family:'Zen Kaku Gothic New',sans-serif;
+  font-weight:900;
+  font-size:14px;
+  line-height:1.6;
+  color:var(--lime-deep);
+  padding:8px;
+}
+.zone .zt small{display:block;font-weight:500;font-size:11px;color:var(--ink);}
+
+/* ---------- COMPARISON TABLE ---------- */
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table.cmp{
+  width:100%;
+  min-width:640px;
+  border-collapse:collapse;
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  margin-top:24px;
+  font-size:13px;
+}
+table.cmp th{
+  font-family:'Zen Kaku Gothic New',sans-serif;
+  font-weight:700;
+  text-align:left;
+  padding:14px 16px;
+  border-bottom:2px solid var(--ink);
+  font-size:12.5px;
+  white-space:nowrap;
+}
+table.cmp td{
+  padding:13px 16px;
+  border-bottom:1px solid var(--hairline);
+  vertical-align:top;
+  line-height:1.6;
+}
+table.cmp tr:last-child td{border-bottom:none;}
+table.cmp .nm{font-weight:700;white-space:nowrap;}
+table.cmp .mono-s{font-family:'Space Mono',monospace;font-size:12px;}
+table.cmp tr.us td{background:#FBFFEF;border-top:2px solid var(--lime-deep);border-bottom:2px solid var(--lime-deep);}
+table.cmp tr.us .nm{color:var(--lime-deep);}
+
+/* ---------- ROUTE CARDS ---------- */
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;}
+.route{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  padding:26px 24px 22px;
+  position:relative;
+}
+.route .rn{
+  font-family:'Space Mono',monospace;
+  font-weight:700;
+  font-size:13px;
+  color:var(--lime-deep);
+  letter-spacing:.12em;
+  margin-bottom:10px;
+}
+.route h5{
+  font-family:'Zen Kaku Gothic New',sans-serif;
+  font-weight:900;
+  font-size:16.5px;
+  line-height:1.5;
+  margin-bottom:10px;
+}
+.route p{font-size:13px;color:var(--ink-muted);line-height:1.8;}
+.route p b{color:var(--ink);}
+.route .tag{
+  display:inline-block;
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  letter-spacing:.1em;
+  border:1px solid var(--ink);
+  padding:2px 8px;
+  margin-top:12px;
+}
+.route.first{border:2px solid var(--ink);}
+.route.first::before{
+  content:"START HERE";
+  position:absolute;
+  top:-11px;left:20px;
+  font-family:'Space Mono',monospace;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.16em;
+  background:var(--lime);
+  color:var(--ink);
+  padding:2px 10px;
+}
+
+/* ---------- CHECKLIST ---------- */
+.checks{margin-top:26px;display:grid;gap:0;background:var(--surface);border:1px solid var(--hairline);}
+.chk{
+  display:grid;
+  grid-template-columns:52px 1fr;
+  gap:0;
+  border-bottom:1px solid var(--hairline);
+  padding:20px 22px;
+}
+.chk:last-child{border-bottom:none;}
+.chk .cn{
+  font-family:'Space Mono',monospace;
+  font-weight:700;
+  font-size:13px;
+  color:var(--ink-muted);
+  padding-top:2px;
+}
+.chk h6{
+  font-family:'Zen Kaku Gothic New',sans-serif;
+  font-weight:700;
+  font-size:14.5px;
+  margin-bottom:4px;
+}
+.chk p{font-size:13px;color:var(--ink-muted);line-height:1.75;}
+
+/* ---------- TIMELINE ---------- */
+.tl{margin-top:30px;position:relative;padding-left:34px;}
+.tl::before{
+  content:"";
+  position:absolute;
+  left:8px;top:8px;bottom:8px;
+  width:2px;
+  background:var(--hairline);
+}
+.tstep{position:relative;padding-bottom:38px;}
+.tstep:last-child{padding-bottom:0;}
+.tstep::before{
+  content:"";
+  position:absolute;
+  left:-32px;top:7px;
+  width:14px;height:14px;
+  border-radius:50%;
+  background:var(--surface);
+  border:3px solid var(--ink);
+}
+.tstep.hot::before{background:var(--lime);border-color:var(--lime-deep);}
+.tstep .td{
+  font-family:'Space Mono',monospace;
+  font-weight:700;
+  font-size:13px;
+  letter-spacing:.06em;
+  margin-bottom:4px;
+}
+.tstep.hot .td{color:var(--lime-deep);}
+.tstep h5{
+  font-family:'Zen Kaku Gothic New',sans-serif;
+  font-weight:900;
+  font-size:17px;
+  margin-bottom:6px;
+}
+.tstep p{font-size:13.5px;color:var(--ink-muted);max-width:600px;}
+.tstep p b{color:var(--ink);}
+
+/* ---------- WARNING ---------- */
+.caveat{
+  margin-top:44px;
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  border-left:4px solid var(--ink);
+  padding:24px 26px;
+}
+.caveat h5{
+  font-family:'Zen Kaku Gothic New',sans-serif;
+  font-weight:900;
+  font-size:15px;
+  margin-bottom:8px;
+}
+.caveat p{font-size:13.5px;color:var(--ink-muted);}
+.caveat p b{color:var(--ink);}
+
+/* ---------- FOOTER ---------- */
+footer{padding:56px 0 72px;}
+footer .ft{
+  font-family:'Space Mono',monospace;
+  font-size:11px;
+  letter-spacing:.18em;
+  color:var(--ink-muted);
+  margin-bottom:16px;
+}
+footer .srcs{font-size:11.5px;color:var(--ink-muted);line-height:2;}
+footer .srcs a{color:var(--lime-deep);text-decoration:none;border-bottom:1px solid var(--hairline);}
+
+/* ---------- REVEAL (progressive: visible by default) ---------- */
+.rv.pre{opacity:0;transform:translateY(18px);}
+.rv.on{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease;}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:720px){
+  .tiles{grid-template-columns:1fr;}
+  .routes{grid-template-columns:1fr;}
+  .brow{grid-template-columns:80px 1fr 54px;}
+  .grid2x2{height:300px;}
+  .dot .t{font-size:9.5px;white-space:normal;width:88px;margin:0 auto;}
+  .hero{min-height:72vh;}
+  section.block{padding:68px 0 60px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <p class="hero-eyebrow">LIPKNOTS COUNSELING — NEXT MOVE <b>/ B2B</b> — 2026.07</p>
+    <h1 class="jp-disp">
+      個人向けの、その次へ。<br>
+      <span class="en glitch" data-text="BtoB">BtoB</span> は<br>
+      <span class="hero-accent">会社ごと</span>、心を支える。
+    </h1>
+    <p class="hero-sub">
+      いま作っているカウンセリングの仕組みは、そのまま「企業の従業員相談窓口」として売れる。
+      しかも2028年、追い風になる法改正が確定している——。
+      この資料は、読み進めるだけでその全体像がわかるように作った展開構想です。
+    </p>
+  </div>
+  <div class="hero-mark disp" aria-hidden="true">B2B</div>
+</header>
+
+<!-- ================= 00 ================= -->
+<section class="block">
+  <div class="wrap rv">
+    <div class="sec-head">
+      <span class="sec-num">00</span>
+      <span class="sec-label">CONCLUSION ／ 先に結論</span>
+    </div>
+    <h2 class="sec-title">大手と戦わない。<br>「小さな会社の相談窓口」から入る。</h2>
+    <p class="lead">
+      法人向けメンタルヘルス（EAP）には大手がひしめいています。でも彼らの主戦場は大企業。
+      <b>従業員10〜50人の会社が月1〜3万円で導入できる相談窓口は、ほぼ空白</b>です。
+      LipKnotsがBtoCで作る仕組み——カウンセラー登録・予約・決済——は、そのままこの空白に持ち込めます。
+      新しい事業をゼロから作るのではなく、<b>同じエンジンの2つ目の出口</b>を作る話です。
+    </p>
+  </div>
+</section>
+
+<!-- ================= 01 ================= -->
+<section class="block">
+  <div class="wrap rv">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-label">TAILWIND ／ 追い風</span>
+    </div>
+    <h2 class="sec-title">2028年4月、すべての会社に<br>ストレスチェックが義務化される。</h2>
+    <p class="lead">
+      2025年5月に成立した労働安全衛生法の改正で、これまで「50人以上の事業場だけ」だった
+      ストレスチェック義務が<b>50人未満を含む全事業場に拡大</b>されます（2028年4月1日施行）。
+      つまりこれから2年弱で、<b>何十万社の中小企業が初めてメンタルヘルス対応を迫られる</b>市場が、
+      すでに確定しているということです。
+    </p>
+
+    <div class="tiles">
+      <div class="tile hot">
+        <div class="v">2028<small>.4.1</small></div>
+        <div class="k">ストレスチェック全事業場義務化</div>
+        <div class="s">改正労働安全衛生法（2025年5月成立）の施行日</div>
+      </div>
+      <div class="tile">
+        <div class="v">95.9<small>%</small></div>
+        <div class="k">日本の企業のうち中小企業の割合</div>
+        <div class="s">働く人の半分以上が中小企業に勤めている</div>
+      </div>
+      <div class="tile">
+        <div class="v">883<small>件</small></div>
+        <div class="k">精神障害の労災認定（過去最多）</div>
+        <div class="s">2023年度。企業のメンタル対応は待ったなしに</div>
+      </div>
+    </div>
+
+    <div class="barchart">
+      <h4>ストレスチェックの実施率——小さな会社は、まだ何もできていない</h4>
+      <p class="src">事業場規模別の実施状況</p>
+      <div class="brow">
+        <span class="bl">50人以上の<br>事業場</span>
+        <div class="btrack"><div class="bfill ink" style="width:84.7%"></div></div>
+        <span class="bv">84.7%</span>
+      </div>
+      <div class="brow">
+        <span class="bl">50人未満の<br>事業場</span>
+        <div class="btrack"><div class="bfill lime" style="width:32.3%"></div></div>
+        <span class="bv">32.3%</span>
+      </div>
+      <p class="bgap">この<b>52ポイントの差</b>が、2028年までに埋まらなければならないギャップ＝新しい市場。</p>
+    </div>
+
+    <p class="note">
+      追い風はこれだけではありません。パワハラ防止法により<b>中小企業もすでに相談窓口の設置が義務</b>（2022年〜）。
+      さらに「健康経営優良法人」認定の要件にもメンタルヘルス対策が含まれており、
+      中小企業が外部の相談窓口を「安く持ちたい」理由は、実は何重にも存在しています。
+    </p>
+  </div>
+</section>
+
+<!-- ================= 02 ================= -->
+<section class="block">
+  <div class="wrap rv">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-label">WHITESPACE ／ 空白地帯</span>
+    </div>
+    <h2 class="sec-title">大手EAPは大企業を見ている。<br>小さな会社は、置き去りのまま。</h2>
+    <p class="lead">
+      法人向けの主要プレイヤーはほぼすべて「料金は要問い合わせ」の営業型で、
+      中堅〜大企業が主戦場。相場は従業員1人あたり月100〜500円（＝社員1,000人で月10万〜50万円）、
+      産業医連携型なら月3万円〜です。<b>従業員10〜50人の会社が気軽に払える固定料金のサービスが、きれいに抜けています。</b>
+    </p>
+
+    <div class="posmap">
+      <h4>ポジショニング：誰がどこを取っているか</h4>
+      <div class="grid2x2">
+        <span class="axis-y">価格・手厚さ ↑</span>
+        <span class="axis-x">企業規模 →</span>
+        <div class="dot" style="left:78%;top:16%;">
+          <div class="d"></div>
+          <div class="t">アドバンテッジ／ピースマインド<br>（大企業向け総合EAP）</div>
+        </div>
+        <div class="dot" style="left:62%;top:38%;">
+          <div class="d"></div>
+          <div class="t">Smart相談室<br>（中堅〜・要問い合わせ）</div>
+        </div>
+        <div class="dot" style="left:46%;top:12%;">
+          <div class="d"></div>
+          <div class="t">産業医連携型<br>（月3万円〜）</div>
+        </div>
+        <div class="dot" style="left:20%;top:34%;">
+          <div class="d"></div>
+          <div class="t">地域産業保健センター<br>（無料・公的・手薄）</div>
+        </div>
+        <div class="zone">
+          <div class="zt">
+            ここが空白<br>
+            <small>従業員10〜50人 × 月1〜3万円の<br>「かんたん外部相談窓口」</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tblwrap"><table class="cmp">
+      <thead>
+        <tr><th>サービス</th><th>主なターゲット</th><th>料金</th><th>特徴</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="nm">Smart相談室</td><td>中堅〜大企業</td><td class="mono-s">要問い合わせ</td>
+          <td>不調「前」のサポート特化。有資格者200名以上</td>
+        </tr>
+        <tr>
+          <td class="nm">ピースマインド 等</td><td>大企業</td><td class="mono-s">要問い合わせ</td>
+          <td>総合EAP。1人あたり月100〜500円が相場圏</td>
+        </tr>
+        <tr>
+          <td class="nm">産業医連携型</td><td>50人以上の企業</td><td class="mono-s">月3万円〜</td>
+          <td>産業医選任義務への対応が主目的</td>
+        </tr>
+        <tr>
+          <td class="nm">地域産業保健センター</td><td>50人未満</td><td class="mono-s">無料（公的）</td>
+          <td>ただし使い勝手・匿名性・即時性に難</td>
+        </tr>
+        <tr class="us">
+          <td class="nm">LipKnots（構想）</td><td>従業員10〜50人</td><td class="mono-s">月1〜3万円 固定</td>
+          <td>オンライン完結・匿名OK・ハラスメント窓口込みの「かんたん相談窓口」</td>
+        </tr>
+      </tbody>
+    </table></div>
+    <p class="note">※ 競合の実売価格は「要問い合わせ」が多く公開されていないため、商品設計の前に見積もり取得による実態調査が必要（→ 04）。</p>
+  </div>
+</section>
+
+<!-- ================= 03 ================= -->
+<section class="block">
+  <div class="wrap rv">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-label">WHY US ／ 勝ち筋</span>
+    </div>
+    <h2 class="sec-title">BtoCで作るエンジンが、<br>そのままBtoBの武器になる。</h2>
+    <p class="lead">
+      いま構築中の仕組み——カウンセラー登録・審査、予約・事前決済、有資格カウンセラー＋ライフサポーターの2層構造——は、
+      法人向けにほぼそのまま転用できます。<b>追加でかかる費用が小さいから、大手が出せない低価格を出せる。</b>
+      これがLipKnotsの構造的な勝ち筋です。
+    </p>
+
+    <div class="tiles">
+      <div class="tile">
+        <div class="v disp">×2</div>
+        <div class="k">同じエンジン、2つ目の出口</div>
+        <div class="s">個人向けで作った予約・決済・カウンセラー基盤を法人窓口に流用。開発費の二重取りなし</div>
+      </div>
+      <div class="tile">
+        <div class="v disp">2層</div>
+        <div class="k">軽い相談⇄深刻な相談の振り分け</div>
+        <div class="s">日常の悩みはライフサポーター、深刻なケースは有資格者へ。法人向けの安心設計に転用できる</div>
+      </div>
+      <div class="tile">
+        <div class="v disp">低固定費</div>
+        <div class="k">大手が出せない価格を出せる</div>
+        <div class="s">業務委託・一人社長体制だから、月1〜3万円の固定プランでも成立させられる</div>
+      </div>
+    </div>
+
+    <div class="caveat">
+      <h5>⚠ 立ち位置はここを守る</h5>
+      <p>
+        ストレスチェックの「実施者」になれるのは医師・保健師等に限られます。LipKnotsは実施そのものではなく、
+        <b>「チェックの後、ひっかかった人・話したい人の受け皿になる相談窓口」</b>のポジションを取るのが安全かつ確実。
+        医療・診断をしない、というBtoCの原則はBtoBでもそのまま生きます。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 ================= -->
+<section class="block">
+  <div class="wrap rv">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <span class="sec-label">ROUTES ／ どこから売るか</span>
+    </div>
+    <h2 class="sec-title">営業ゼロから始めない。<br>「すでにある関係」から順に開ける。</h2>
+    <p class="lead">
+      入口は4つ。番号順に難易度が上がるので、<b>①で実績を作ってから②③に進む</b>のが基本線です。
+    </p>
+
+    <div class="routes">
+      <div class="route first">
+        <div class="rn">ROUTE 01</div>
+        <h5>試食販売派遣の既存取引先</h5>
+        <p>
+          食品・小売は非正規スタッフが多く離職率が高い業界。<b>すでに信頼と請求の関係がある取引先</b>に
+          「従業員向け相談窓口を福利厚生として」と提案する。目的は売上ではなく<b>導入事例と利用データ</b>。
+          最初の2〜3社はパイロット価格でいい。
+        </p>
+        <span class="tag">営業コスト最小</span>
+      </div>
+      <div class="route">
+        <div class="rn">ROUTE 02</div>
+        <h5>商工会議所・事業協同組合</h5>
+        <p>
+          「団体経由産業保健活動推進助成金」を使うと、団体が会員企業向けに健康相談サービスを導入する費用の
+          <b>4/5（上限100万円）が国から助成</b>される。団体に1本営業すれば会員数十社へまとめて届く。
+          まずは地元の商工会議所から。
+        </p>
+        <span class="tag">1→N のレバレッジ</span>
+      </div>
+      <div class="route">
+        <div class="rn">ROUTE 03</div>
+        <h5>社労士・保険代理店との提携</h5>
+        <p>
+          中小企業のメンタル対応の相談は、実務上<b>顧問社労士に集まる</b>。紹介料モデルで提携すれば、
+          顧問先ネットワークへ一気にリーチできる。義務化が近づくほど社労士側にも「紹介先」が必要になる。
+        </p>
+        <span class="tag">紹介チャネル</span>
+      </div>
+      <div class="route">
+        <div class="rn">ROUTE 04</div>
+        <h5>派遣・人材会社向けパッケージ</h5>
+        <p>
+          LipKnots自身が派遣会社。<b>「スタッフのメンタルケアを整備した派遣会社」を自社で実証</b>し、
+          その仕組みを同業他社へ販売する。差別化の実績ができてからの第二段階。
+        </p>
+        <span class="tag">第二段階</span>
+      </div>
+    </div>
+
+    <h2 class="sec-title" style="margin-top:64px;">動く前に、これだけ調べる。</h2>
+    <div class="checks">
+      <div class="chk">
+        <span class="cn">R-1</span>
+        <div>
+          <h6>競合の「実売価格」を取る</h6>
+          <p>公開されていない大手の見積もりを2〜3社分取得（資料請求・問い合わせ）。自社の料金表はこれを見てから決める。</p>
+        </div>
+      </div>
+      <div class="chk">
+        <span class="cn">R-2</span>
+        <div>
+          <h6>既存取引先に直接聞く</h6>
+          <p>「月いくらなら入れるか」「困りごとは離職か、ハラスメントか、義務化対応か」。2〜3社のヒアリングは机上調査より価値がある。</p>
+        </div>
+      </div>
+      <div class="chk">
+        <span class="cn">R-3</span>
+        <div>
+          <h6>制度の詳細を押さえる</h6>
+          <p>2028年義務化の省令・小規模事業場向けマニュアル（厚労省・2026年2月公開）、団体経由助成金の今年度公募要領、健康経営優良法人（中小規模法人部門）の認定要件。</p>
+        </div>
+      </div>
+      <div class="chk">
+        <span class="cn">R-4</span>
+        <div>
+          <h6>法人契約の型を用意する</h6>
+          <p>BtoCと違い、契約書・守秘義務・緊急時対応フロー・個人が特定されない利用レポートが求められる。ひな形の整備が受注の前提条件。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 ================= -->
+<section class="block" style="border-bottom:none;">
+  <div class="wrap rv">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <span class="sec-label">ROADMAP ／ 進め方</span>
+    </div>
+    <h2 class="sec-title">義務化の直前が、最大の営業チャンス。<br>そこから逆算して動く。</h2>
+
+    <div class="tl">
+      <div class="tstep">
+        <div class="td">2026 後半</div>
+        <h5>BtoCを立ち上げつつ、パイロット2〜3社</h5>
+        <p>既存取引先に声をかけ、割引価格で導入。<b>「導入実績」と「利用データ」を作る</b>のが唯一の目的。並行してR-1〜R-4のリサーチを消化。</p>
+      </div>
+      <div class="tstep">
+        <div class="td">2027 前半</div>
+        <h5>法人向け商品として固める</h5>
+        <p>料金表・LP・契約書・利用レポート様式を整備し、<b>「かんたん外部相談窓口」パッケージ</b>として商品化。パイロットの声を事例掲載。</p>
+      </div>
+      <div class="tstep">
+        <div class="td">2027 後半</div>
+        <h5>団体・士業チャネルを開く</h5>
+        <p>商工会議所・組合（助成金活用）と社労士提携で販路を拡張。個社営業から<b>「1→N」の構造</b>へ切り替える。</p>
+      </div>
+      <div class="tstep hot">
+        <div class="td">2027末 → 2028.4</div>
+        <h5>「御社は準備できていますか？」で拡販</h5>
+        <p>義務化施行の直前は、全国の中小企業が対応を探すタイミング。<b>ここに間に合わせるための逆算が、この計画のすべて。</b></p>
+      </div>
+    </div>
+
+    <div class="caveat">
+      <h5>⚠ 前提条件をひとつだけ</h5>
+      <p>
+        法人はBtoCよりも、カウンセラーの品質・緊急対応・情報管理を厳しく見ます。
+        本格展開の前に<b>審査基準の文書化と緊急時フローの整備</b>（既存計画で指摘済みの宿題）を先に固めること。
+        これができていれば、むしろ営業上の武器になります。
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="ft">LIPKNOTS COUNSELING — B2B EXPANSION CONCEPT ／ PREPARED 2026.07</p>
+    <p class="srcs">
+      主な出典：
+      <a href="https://sanpomichi-dt.jp/50-stresscheck-gimuka/">ドクタートラスト（ストレスチェック義務化）</a>／
+      <a href="https://knsp.jp/media/stresscheck-gimu/">けんさぽ（2028年4月施行）</a>／
+      <a href="https://go100.jp/column/eap-cost/">GO100（EAP費用相場）</a>／
+      <a href="https://www.aspicjapan.org/asu/article/39776">アスピック（EAPサービス比較）</a>／
+      <a href="https://sangyoui.m3career.com/service/blog/01019/">エムスリーキャリア（団体経由産業保健活動推進助成金）</a>
+      <br>※ 数値は公開情報ベースの概算。商品設計時に一次情報（省令・公募要領・見積書）で再確認すること。
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.rv');
+  if (reduced || !('IntersectionObserver' in window)) { return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) { en.target.classList.add('on'); io.unobserve(en.target); }
+    });
+  }, {threshold: 0.08});
+  els.forEach(function(e){
+    var r = e.getBoundingClientRect();
+    if (r.top > window.innerHeight) { e.classList.add('pre'); io.observe(e); }
+  });
+})();
+</script>
+</body>
+</html>
