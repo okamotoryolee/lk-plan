@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>LipKnots｜動画SNS 運用方針のご提案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#F7F8FA;
+  --surface:#FFFFFF;
+  --ink:#0E1116;
+  --ink-muted:#5B6470;
+  --hairline:#E6E9EE;
+  --lime:#B4FF2E;
+  --lime-deep:#3F6212;
+  --glitch-cyan:#22D3EE;
+  --glitch-magenta:#FF3DAE;
+  --mono:'Space Mono',monospace;
+  --display:'Zen Kaku Gothic New',sans-serif;
+  --body:'Noto Sans JP',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--canvas);
+  color:var(--ink);
+  font-family:var(--body);
+  font-weight:400;
+  line-height:1.9;
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:78vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:96px 0 72px;
+  position:relative;
+}
+.hero-eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.22em;
+  color:var(--ink-muted);
+  margin-bottom:40px;
+}
+.hero-eyebrow span{color:var(--lime-deep);font-weight:700}
+.hero h1{
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(30px,6.4vw,58px);
+  line-height:1.28;
+  letter-spacing:-.02em;
+  margin-bottom:36px;
+}
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{
+  content:attr(data-text);
+  position:absolute;top:0;left:0;
+  width:100%;overflow:hidden;
+  opacity:.85;pointer-events:none;
+}
+.glitch::before{color:var(--glitch-cyan);animation:gA 3.4s steps(2,end) 1 .5s}
+.glitch::after{color:var(--glitch-magenta);animation:gB 3.4s steps(2,end) 1 .5s}
+@keyframes gA{
+  0%,100%{transform:translate(0);clip-path:inset(0 0 100% 0)}
+  4%{transform:translate(-3px,1px);clip-path:inset(0 0 62% 0)}
+  8%{transform:translate(2px,-1px);clip-path:inset(48% 0 30% 0)}
+  12%{transform:translate(-2px,0);clip-path:inset(0 0 100% 0)}
+  30%{transform:translate(3px,1px);clip-path:inset(20% 0 60% 0)}
+  33%{transform:translate(0);clip-path:inset(0 0 100% 0)}
+}
+@keyframes gB{
+  0%,100%{transform:translate(0);clip-path:inset(0 0 100% 0)}
+  5%{transform:translate(3px,-1px);clip-path:inset(30% 0 44% 0)}
+  9%{transform:translate(-2px,1px);clip-path:inset(70% 0 10% 0)}
+  13%{transform:translate(0);clip-path:inset(0 0 100% 0)}
+  31%{transform:translate(-3px,0);clip-path:inset(55% 0 22% 0)}
+  34%{transform:translate(0);clip-path:inset(0 0 100% 0)}
+}
+.hero-lead{
+  font-size:16px;
+  color:var(--ink-muted);
+  max-width:620px;
+  line-height:2.1;
+}
+.hero-meta{
+  margin-top:56px;
+  padding-top:22px;
+  border-top:1px solid var(--hairline);
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.12em;
+  color:var(--ink-muted);
+  display:flex;
+  gap:28px;
+  flex-wrap:wrap;
+}
+
+/* ---------- SECTION ---------- */
+section{padding:76px 0;border-top:1px solid var(--hairline)}
+.sec-head{margin-bottom:44px}
+.sec-num{
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.2em;
+  color:var(--lime-deep);
+  display:block;
+  margin-bottom:14px;
+}
+.sec-num::after{
+  content:'';
+  display:inline-block;
+  width:26px;height:1px;
+  background:var(--lime);
+  vertical-align:middle;
+  margin-left:12px;
+}
+.sec-head h2{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(21px,3.4vw,28px);
+  line-height:1.5;
+  letter-spacing:-.01em;
+}
+.sec-head p{margin-top:16px;color:var(--ink-muted);font-size:14.5px}
+
+h3{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:16.5px;
+  margin:40px 0 14px;
+  line-height:1.6;
+}
+p{margin-bottom:18px}
+p:last-child{margin-bottom:0}
+strong{font-weight:700}
+.mark{
+  background:linear-gradient(transparent 62%,var(--lime) 62%);
+  font-weight:500;
+}
+
+/* ---------- CARD ---------- */
+.card{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  padding:30px 28px;
+  margin:26px 0;
+}
+.card-label{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.18em;
+  color:var(--ink-muted);
+  margin-bottom:10px;
+}
+.card h4{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:15.5px;
+  margin-bottom:12px;
+}
+.card p{font-size:14px;color:var(--ink-muted);line-height:2}
+
+.evidence{
+  border-left:2px solid var(--lime);
+  padding:4px 0 4px 20px;
+  margin:24px 0;
+}
+.evidence .src{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.1em;
+  color:var(--ink-muted);
+  display:block;
+  margin-top:8px;
+}
+
+/* ---------- STATS ---------- */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:1px;
+  background:var(--hairline);
+  border:1px solid var(--hairline);
+  margin:30px 0;
+}
+.stat{background:var(--surface);padding:24px 20px}
+.stat .n{
+  font-family:var(--mono);
+  font-size:26px;
+  font-weight:700;
+  letter-spacing:-.02em;
+  display:block;
+  margin-bottom:6px;
+}
+.stat .l{font-size:11.5px;color:var(--ink-muted);line-height:1.7}
+
+/* ---------- TABLE ---------- */
+.tbl-wrap{overflow-x:auto;margin:26px 0}
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13.5px;
+  background:var(--surface);
+  min-width:520px;
+}
+th{
+  font-family:var(--mono);
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-align:left;
+  padding:14px 16px;
+  border-bottom:1px solid var(--ink);
+  color:var(--ink);
+  white-space:nowrap;
+}
+td{
+  padding:15px 16px;
+  border-bottom:1px solid var(--hairline);
+  vertical-align:top;
+  line-height:1.8;
+}
+tr:last-child td{border-bottom:none}
+td.date{font-family:var(--mono);font-size:12px;white-space:nowrap;color:var(--ink-muted)}
+tr.peak td{background:#FCFFF2}
+tr.peak td.date{color:var(--lime-deep);font-weight:700}
+
+/* ---------- LIST ---------- */
+ul.clean{list-style:none;margin:18px 0}
+ul.clean li{
+  padding-left:22px;
+  position:relative;
+  margin-bottom:13px;
+  font-size:14.5px;
+  line-height:2;
+}
+ul.clean li::before{
+  content:'';
+  position:absolute;
+  left:0;top:14px;
+  width:7px;height:1px;
+  background:var(--lime-deep);
+}
+
+/* ---------- PHASE ---------- */
+.phase{
+  display:grid;
+  grid-template-columns:96px 1fr;
+  gap:20px;
+  padding:22px 0;
+  border-bottom:1px solid var(--hairline);
+  align-items:start;
+}
+.phase:last-child{border-bottom:none}
+.phase-t{
+  font-family:var(--mono);
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.1em;
+  color:var(--lime-deep);
+  padding-top:3px;
+}
+.phase-b strong{display:block;margin-bottom:5px;font-size:14.5px}
+.phase-b span{font-size:13px;color:var(--ink-muted);line-height:1.9}
+
+/* ---------- NOTE ---------- */
+.note{
+  background:var(--surface);
+  border:1px solid var(--hairline);
+  border-top:2px solid var(--ink);
+  padding:28px;
+  margin:32px 0;
+}
+.note .t{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.18em;
+  margin-bottom:14px;
+  color:var(--ink-muted);
+}
+.note p{font-size:14px;line-height:2.05}
+
+/* ---------- CLOSING ---------- */
+.closing{
+  padding:84px 0 96px;
+  border-top:1px solid var(--hairline);
+}
+.closing .big{
+  font-family:var(--display);
+  font-weight:900;
+  font-size:clamp(22px,4.4vw,34px);
+  line-height:1.6;
+  letter-spacing:-.015em;
+  margin-bottom:28px;
+}
+.closing p{color:var(--ink-muted);max-width:620px}
+footer{
+  border-top:1px solid var(--hairline);
+  padding:30px 0 60px;
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.12em;
+  color:var(--ink-muted);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+@media(max-width:640px){
+  body{font-size:14.5px}
+  section{padding:58px 0}
+  .hero{min-height:auto;padding:72px 0 56px}
+  .hero-meta{gap:16px;flex-direction:column}
+  .phase{grid-template-columns:1fr;gap:8px}
+  .card{padding:24px 20px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .glitch::before,.glitch::after{display:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-eyebrow">LIPKNOTS <span>/</span> VIDEO SNS OPERATION <span>/</span> 2026.09</div>
+    <h1>探している人の前に、<br><span class="glitch" data-text="先に置いておく。">先に置いておく。</span></h1>
+    <p class="hero-lead">
+      カウンセリングは「欲しくなるもの」ではなく「必要に迫られて探すもの」です。<br>
+      だからSNSでの目標は、話題になることではありません。深夜に検索している人の前に、あらかじめ答えを置いておくこと。動画SNS運用の方針をご説明します。
+    </p>
+    <div class="hero-meta">
+      <span>提案：BLITAST</span>
+      <span>対象：YouTube / TikTok</span>
+      <span>2026.08.31</span>
+    </div>
+  </div>
+</div>
+
+<!-- 00 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">00</span>
+      <h2>はじめに：この提案の結論</h2>
+    </div>
+
+    <ul class="clean">
+      <li><strong>バズを狙いません。</strong>再生数やフォロワー数を目標に置かず、予約につながる導線だけを作ります。</li>
+      <li><strong>検索されたときに見つかる状態を作ります。</strong>一度作った動画が、半年後・一年後も人を連れてくる「資産」になる形を選びます。</li>
+      <li><strong>売り込みません。</strong>この業界では、押しの強さがそのまま信頼の毀損になります。</li>
+    </ul>
+
+    <p>これは私の好みではなく、いま実際に予約が入っている同業他社を調べた結果です。次章でその根拠をご説明します。</p>
+  </div>
+</section>
+
+<!-- 01 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2>なぜ「検索」に賭けるのか</h2>
+      <p>2026年8月時点で、実際に予約が発生している事例を調べました。</p>
+    </div>
+
+    <div class="evidence">
+      <p>あるオンラインカウンセリング事業者は、YouTubeで悩みの解説動画を出し続けた結果、申込が集中して<strong>代表カウンセラーの新規受付を停止</strong>しています（2026年5月告知）。SNSの投稿頻度は多くありません。8月に公開した本編は1本だけです。</p>
+      <span class="src">SOURCE / 同業サイト・YouTubeチャンネルの実地確認 2026-08-31</span>
+    </div>
+
+    <div class="evidence">
+      <p>国内最大手クラスの事業者の創業者は、インタビューで<strong>「個人ユーザーの大半は検索から来ている」「インフルエンサーを使った施策は新規獲得にほぼ効かなかった」</strong>と明言しています。</p>
+      <span class="src">SOURCE / 創業者インタビュー 2025-11 公開・2026-04 更新</span>
+    </div>
+
+    <h3>逆に、やらないことも決まりました</h3>
+
+    <p>同業大手のInstagramを一社ずつ確認したところ、<span class="mark">ほとんどが更新を止めていました。</span>ある大手は2025年7月から、別の大手は2022年から投稿がありません。アカウント自体を持っていない事業者もあります。動いていたのは、YouTubeの解説動画と、自社サイトの記事、そして後述する「空き枠の見せ方」でした。</p>
+
+    <p>また、TikTokについては、日本のカウンセリング領域で<strong>「TikTokから予約が入った」と確認できる事例が現時点でひとつも見つかりませんでした。</strong>ゼロから始めるには不利な情報ですが、裏を返せば誰も取っていない場所でもあります。そのため<strong>TikTokは「予約が入る場所」ではなく「まだ悩みを言葉にできていない若い層に知ってもらう場所」</strong>と位置づけ、期待値を明確に分けて運用します。</p>
+
+    <div class="stats">
+      <div class="stat"><span class="n">91.1<small>%</small></span><span class="l">LINEの利用率（全年代）<br>予約の受け皿として最有力</span></div>
+      <div class="stat"><span class="n">80.8<small>%</small></span><span class="l">YouTubeの利用率<br>検索資産の置き場</span></div>
+      <div class="stat"><span class="n">33.2<small>%</small></span><span class="l">TikTokの利用率<br>若年層に偏る</span></div>
+    </div>
+    <p style="font-size:12.5px;color:var(--ink-muted)">出典：総務省 情報通信メディアの利用時間と情報行動に関する調査（2025年6月公表）</p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2>何を作るか</h2>
+      <p>毎月、4種類のコンテンツをお届けします。役割がそれぞれ違います。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-label">01 / 月2本</div>
+      <h4>解説動画 ── 予約に一番近いコンテンツ</h4>
+      <p>「初めてのカウンセリング、実際はこう進みます」「行くほどじゃない、と思っている人へ」など、予約直前で迷っている人の不安をひとつずつ解体する動画です。前章の事例で実際に申込を生んでいるのが、この形式です。1本につき1つの不安だけを扱います。宣伝ではなく、説明に徹します。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-label">02 / 月4本（週1）</div>
+      <h4>音声番組 ── 眠れない夜に聞くための10分</h4>
+      <p>届いた手紙を読んで、それについて少し話すだけの番組です。助言も診断もしません。「日曜の夜がこわいあなたへ」のように、実際に検索されている言葉をそのままタイトルにするので、1本ごとに検索の入口が増えていきます。この形式をやっている同業は現時点でいません。LipKnotsだけの資産になる可能性がある一方、実証されていない挑戦でもあります。<strong>ただし制作コストが低いため、挑戦のリスクは小さく抑えられます。</strong></p>
+    </div>
+
+    <div class="card">
+      <div class="card-label">03 / 月6本</div>
+      <h4>ショート動画 ── 知ってもらうための入口</h4>
+      <p>上の2つから印象的な40〜60秒を切り出して、TikTokとYouTubeショートに配信します。新規に撮り下ろすのではなく切り出しにすることで、質を保ちながら本数を確保します。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-label">04 / 週1回</div>
+      <h4>空き枠のお知らせ ── いま最も効いている見せ方</h4>
+      <p>調査で一番の発見でした。いま予約を動かしているのは、動画そのものより<span class="mark">「今日の20時が空いています」「今月は残りわずかです」といった枠の見せ方</span>です。主要な同業はほぼ全社がこれをトップに出しています。制作コストはほぼかかりません。<br><br>そして、これはLipKnotsが最も得意にできる領域です。予約システムを設計した人間がそのまま運用するので、他社が外注で作っている在庫表示を、より正確に、より速く出せます。</p>
+    </div>
+
+    <div class="note">
+      <div class="t">ABOUT / ご相談したいこと</div>
+      <p>空き枠の公開は、創作ではなく事業判断に関わる部分です。「空いている」と見せるか「埋まっている」と見せるかで印象が変わりますし、公開すること自体の是非もあります。ここだけは方針をご相談させてください。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2>9月の配信計画</h2>
+      <p>今年の9月は19日から23日まで5連休です。連休明けの9月24日が、この月の勝負どころになります。</p>
+    </div>
+
+    <p>「連休明け　仕事　つらい」といった検索は、休み明けの数日間に跳ね上がります。<strong>その日に検索した人に見つかるためには、その前に動画が置かれている必要があります。</strong>そのため連休のさなかに先出しし、明けの当日に本命をぶつける構成にしています。</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>日付</th><th>配信するもの</th><th>ねらい</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="date">9/1 火</td><td>アカウント公開／解説動画①「初めてのカウンセリング、実際はこう進みます」</td><td>検索に載り始めるまで時間がかかるため最速で公開</td></tr>
+          <tr><td class="date">9/4 金</td><td>空き枠のお知らせ</td><td>週末に検討する人へ</td></tr>
+          <tr><td class="date">9/6 日</td><td>音声番組 第1回「日曜の夜がこわいあなたへ」</td><td>日曜21時。テーマと同じ時間に届ける</td></tr>
+          <tr><td class="date">9/9 水</td><td>ショート動画</td><td>認知</td></tr>
+          <tr><td class="date">9/11 金</td><td>空き枠のお知らせ</td><td>—</td></tr>
+          <tr><td class="date">9/13 日</td><td>音声番組 第2回「朝、玄関の前で足が止まる人へ」</td><td>—</td></tr>
+          <tr><td class="date">9/15 火</td><td>ショート動画</td><td>—</td></tr>
+          <tr><td class="date">9/18 金</td><td>空き枠のお知らせ（連休前）／ショート動画</td><td>連休前の駆け込み</td></tr>
+          <tr><td class="date">9/20 日</td><td>音声番組 第3回「連休明けの、体の重さについて」</td><td><strong>連休中に先出し</strong>して検索に載せておく</td></tr>
+          <tr class="peak"><td class="date">9/24 木</td><td>解説動画②「カウンセリングに行くほどじゃない、と思っている人へ」</td><td><strong>連休明け初日。今月の本命</strong></td></tr>
+          <tr><td class="date">9/25 金</td><td>ショート動画／空き枠のお知らせ</td><td>—</td></tr>
+          <tr><td class="date">9/27 日</td><td>音声番組 第4回「疲れてるのに、眠れない夜に」</td><td>—</td></tr>
+          <tr><td class="date">9/30 水</td><td>ショート動画／<strong>月次レポート提出</strong></td><td>翌月のテーマ選定へ</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:13px;color:var(--ink-muted)">計16投稿（解説2／音声4／ショート6／空き枠4）</p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2>何をもって成果とするか</h2>
+      <p>先に正直にお伝えしたいことがあります。</p>
+    </div>
+
+    <div class="note">
+      <div class="t">IMPORTANT</div>
+      <p>調べた限り、<strong>カウンセリング業界には「SNS経由の予約単価」の公開データが一件も存在しません。</strong>広告代理店が出している数字は美容や士業のもので、この業界には当てはまりません。<br><br>ですので<strong>「3ヶ月で予約が何件増えます」という約束は、誠実には申し上げられません。</strong>その代わり、進んでいるかどうかが毎月わかる指標を置きます。</p>
+    </div>
+
+    <div class="phase">
+      <div class="phase-t">0-3ヶ月</div>
+      <div class="phase-b">
+        <strong>種をまく期間</strong>
+        <span>検索結果に表示された回数／LINEの登録数を見ます。この時期は予約数で判断しません。畑を耕している段階です。</span>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-t">3-6ヶ月</div>
+      <div class="phase-b">
+        <strong>検索から人が来はじめる期間</strong>
+        <span>解説動画からの遷移が最初に数字を出すはずです。ここで反応の良かったテーマを増やします。</span>
+      </div>
+    </div>
+    <div class="phase">
+      <div class="phase-t">6-12ヶ月</div>
+      <div class="phase-b">
+        <strong>積み上がりが効いてくる期間</strong>
+        <span>過去の動画が働き続けるため、投稿を増やさなくても流入が伸びる状態を目指します。</span>
+      </div>
+    </div>
+
+    <h3>毎月ご報告すること</h3>
+    <p>今年7月からGoogleの解析ツールがSNS投稿の検索データに対応しました。<span class="mark">動画がどんな言葉で検索され、何回表示されたかを実数でご報告できます。</span>「たぶん効いています」ではなく、数字でお見せします。</p>
+  </div>
+</section>
+
+<!-- 05 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2>安全性について</h2>
+      <p>この分野の発信には、法律と各SNSの規約という二重の制約があります。</p>
+    </div>
+
+    <p>カウンセリングは、書き方ひとつで医療広告のルールや景品表示法に触れる領域です。制作を始める前に、使ってよい表現と使わない表現をまとめた<strong>ガイドラインを作成し、全ての台本をそれに沿って書きます。</strong></p>
+
+    <h3>絶対に使わないもの</h3>
+    <ul class="clean">
+      <li><strong>効果の断定</strong>／「治ります」「必ず改善します」といった表現は使いません。</li>
+      <li><strong>診断的な表現</strong>／「あなたは〇〇です」という言い方はしません。診断は医療機関の領域です。</li>
+      <li><strong>利用者の体験談</strong>／「相談して楽になりました」といった声の掲載は、法令上のリスクがあるため使いません。</li>
+      <li><strong>比較優良表現</strong>／「日本一」「No.1」といった表現は、事実であっても使いません。</li>
+      <li><strong>有料タイアップ</strong>／TikTokは2026年8月31日から、メンタル相談分野の広告タイアップを禁止しました。使いません。</li>
+    </ul>
+
+    <p>音声番組で読む手紙は、実際に寄せられた言葉をもとに再構成します。<strong>「フィクションを含みます」という表示を毎回入れます。</strong>また番組内では、医療行為ではないこと、緊急時は専門の窓口へという案内を必ず添えます。</p>
+
+    <div class="note">
+      <div class="t">CONFIRM / ご確認をお願いしたいこと</div>
+      <p>解説動画は、料金・予約の流れ・キャンセル規定など、<strong>会社の公式見解にあたる内容</strong>を含みます。台本の該当箇所には確認マークを入れてお送りしますので、公開前に事実確認をお願いします。ここだけは私の判断では決められない部分です。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">06</span>
+      <h2>進め方と費用</h2>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>項目</th><th>内容</th><th>費用</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>初期構築</strong></td>
+            <td>キャラクターと番組フォーマットの確定／台本・映像テンプレートの作成／表現ガイドラインの作成／アカウント開設とLINE導線の接続／パイロット動画</td>
+            <td>100,000円<br><span style="font-size:12px;color:var(--ink-muted)">着手時50%・完了時50%</span></td>
+          </tr>
+          <tr>
+            <td><strong>月額運用</strong></td>
+            <td>解説動画2本／音声番組4本／ショート6本／空き枠4回／コメント対応／月次レポート</td>
+            <td>100,000円<br><span style="font-size:12px;color:var(--ink-muted)">月額</span></td>
+          </tr>
+          <tr>
+            <td>制作ツール</td>
+            <td>音声生成・動画生成などのサブスクリプション</td>
+            <td><span style="font-size:13px">御社名義でのご契約をお願いしたい部分です（下記）</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>制作ツールを御社名義でご契約いただきたい理由</h3>
+    <ul class="clean">
+      <li>事業で使うツールなので、経費として御社名義で持つのが自然な形になります。</li>
+      <li>毎月「今月のAI利用料はいくらでした」と実費精算する事務作業が、お互いに不要になります。</li>
+      <li>費用が自動的に可視化されるため、透明性が高くなります。</li>
+    </ul>
+    <p>どのツールをいくらで使うかは私が選定し、契約前にリストをお渡しします。月額の上限も先に決めておきます。また、生成したデータやアカウントは御社に帰属します。万が一この運用を終える場合も、資産はすべて御社に残ります。</p>
+
+    <h3>この金額の位置づけ</h3>
+    <p>月額10万円は、<strong>この戦略が成立する最小の構成です。</strong>これ以上本数を減らすと、検索に載る動画が積み上がるペースが落ち、「資産にする」という前提そのものが崩れます。逆に、成果が見えた段階で増やせる余地は用意しています。</p>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<div class="wrap">
+  <div class="closing">
+    <p class="big">派手さより、<br>半年後に効いていることを。</p>
+    <p>
+      SNS運用は、始めた月に結果が出るものではありません。ただ、正しい場所に置いた動画は、消さない限り働き続けます。半年後、一年後に「あのとき始めておいてよかった」と言える形にすることを目標にしています。<br><br>
+      パイロット版（解説動画・音声番組の抜粋・空き枠の見せ方のイメージ）は、この後お送りします。実物をご覧いただいたうえで、進め方をご相談させてください。
+    </p>
+  </div>
+  <footer>
+    <span>BLITAST</span>
+    <span>LIPKNOTS / VIDEO SNS OPERATION</span>
+    <span>2026.08.31</span>
+  </footer>
+</div>
+
+</body>
+</html>
